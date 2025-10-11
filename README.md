@@ -1,5 +1,4 @@
-# New Python repository
-
+# Personal Oura data - collection and analysis
 
 Template for Python-based repositories
 
