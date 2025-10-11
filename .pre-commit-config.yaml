@@ -29,3 +29,9 @@ repos:
         entry: make pyright-check
         types: [python]
         language: system
+
+      - id: nbstripout
+        name: nbstripout
+        entry: nbstripout
+        types_or: [jupyter, python]
+        language: system

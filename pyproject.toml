@@ -1,5 +1,5 @@
 [project]
-dependencies = ["loguru", "pydantic", "tqdm", "polars", "plotly"]
+dependencies = ["loguru", "pydantic", "tqdm", "polars", "plotly", "numpy"]
 description = "Python lib to collect and analyse Oura data."
 dynamic = ["version"]
 keywords = []
@@ -25,6 +25,7 @@ dev = [
     "pytest-mock",
     "mkdocs-material",
     "mkdocs-gen-files",
+    "nbstripout>=0.8.1",
 ]
 
 [tool.hatch.build.targets.wheel]
