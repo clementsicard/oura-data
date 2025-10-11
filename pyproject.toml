@@ -1,5 +1,5 @@
 [project]
-dependencies = ["loguru", "pydantic", "tqdm"]
+dependencies = ["loguru", "pydantic", "tqdm", "polars", "plotly"]
 description = "Python lib to collect and analyse Oura data."
 dynamic = ["version"]
 keywords = []

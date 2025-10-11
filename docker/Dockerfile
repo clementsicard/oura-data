@@ -1,6 +1,7 @@
 ARG DEV_FLAG="no-dev"
 
-FROM --platform=linux/amd64 python:3.12-alpine
+ARG TARGETPLATFORM=linux/amd64
+FROM python:3.12-alpine
 
 USER root
 
