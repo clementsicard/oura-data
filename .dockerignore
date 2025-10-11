@@ -22,8 +22,8 @@ __pycache__/
 .venv
 venv
 
-# pytype
-.pytype/
+# pyright
+.pyright/
 
 # C extensions
 *.so

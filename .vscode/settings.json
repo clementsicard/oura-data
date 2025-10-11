@@ -7,10 +7,6 @@
             "source.fixAll": "explicit",
         }
     },
-    "isort.args": [
-        "--settings-path",
-        "pyproject.toml"
-    ],
     "ruff.importStrategy": "fromEnvironment",
     "ruff.enable": true,
     "ruff.configuration": "./pyproject.toml",

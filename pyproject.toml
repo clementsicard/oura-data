@@ -1,5 +1,5 @@
 [project]
-dependencies = ["loguru"]                                    # TODO: add new dependencies here
+dependencies = ["loguru", "pydantic", "tqdm"]
 description = "Python lib to collect and analyse Oura data."
 dynamic = ["version"]
 keywords = []
@@ -9,15 +9,11 @@ requires-python = ">=3.12,<3.13"
 
 [tool.uv]
 dev-dependencies = [
-    "pyink",
-    "isort[colors]",
-    "black",
-    "ruff",
     "pre-commit",
     "coverage",
     "coverage-badge",
     "ruff",
-    "pytype",
+    "pyright",
     "blocklint",
     "hatch",
     "tqdm",
@@ -81,48 +77,6 @@ convention = "google"
 
 [tool.ruff.lint.per-file-ignores]
 "*_test.py" = ["S101"]
-
-[tool.pyink]
-color = true
-exclude = '''
-/(
-  \.git
-  | \.hg
-  | \.tox
-  | \.venv
-  | \.pytype
-  | _build
-  | buck-out
-  | build
-  | dist
-  | env
-  | venv
-)/
-'''
-line-length = 80
-pyink-indentation = 4
-pyink-use-majority-quotes = true
-target-version = ["py311"]
-
-[tool.isort]
-color_output = true
-include_trailing_comma = true
-indent = 4
-known_typing = ["typing", "typing_extensions", "types"]
-line_length = 1_000
-lines_after_imports = 2
-multi_line_output = 3
-profile = "google"
-py_version = "311"
-sections = [
-    "FUTURE",
-    "STDLIB",
-    "THIRDPARTY",
-    "FIRSTPARTY",
-    "LOCALFOLDER",
-    "TYPING",
-]
-single_line_exclusions = ["collections.abc", "typing", "typing_extensions"]
 
 [tool.coverage.run]
 branch = true

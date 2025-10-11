@@ -14,8 +14,8 @@ clean:
 	find . | grep -E "(__pycache__|\.pyc|\.pyo$$)" | xargs rm -rf
 	# DS Store
 	find . | grep -E ".DS_Store" | xargs rm -rf
-	# Pytype
-	find . | grep -E ".pytype" | xargs rm -rf
+	# pyright
+	find . | grep -E ".pyright" | xargs rm -rf
 	# pytest
 	find . | grep -E ".pytest_cache" | xargs rm -rf
 	# ruff
@@ -32,44 +32,30 @@ clean:
 pre-commit-setup:
 	$(UV_RUN) pre-commit install
 
-.PHONY: isort-fix
-isort-fix:
-	$(UV_RUN) isort --settings-path pyproject.toml src
-
-.PHONY: isort-check
-isort-check:
-	$(UV_RUN) isort --settings-path pyproject.toml --check-only src --diff
-
-.PHONY: pyink-fix
-pyink-fix:
-	$(UV_RUN) pyink --config pyproject.toml src
-
-.PHONY: pyink-check
-pyink-check:
-	$(UV_RUN) pyink --config pyproject.toml --check --diff src
-
 .PHONY: ruff-fix
 ruff-fix:
+	$(UV_RUN) ruff format src
 	$(UV_RUN) ruff check --fix src
 
 .PHONY: ruff-check
 ruff-check:
+	$(UV_RUN) ruff format --diff src
 	$(UV_RUN) ruff check src
 
 .PHONY: blocklint-check
 blocklint-check:
 	$(UV_RUN) blocklint --max-issue-threshold 1
 
-.PHONY: pytype-check
-pytype-check:
-	$(UV_RUN) pytype --pythonpath src --keep-going --jobs auto src
+.PHONY: pyright-check
+pyright-check:
+	$(UV_RUN) pyright
 
 
 .PHONY: lint
-lint: isort-fix pyink-fix ruff-fix blocklint-check pytype-check
+lint: ruff-fix blocklint-check pyright-check
 
 .PHONY: lint-check
-lint-check: isort-check pyink-check ruff-check blocklint-check pytype-check
+lint-check: ruff-check blocklint-check pyright-check
 
 
 #* uv

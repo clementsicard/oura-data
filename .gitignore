@@ -149,8 +149,8 @@ dmypy.json
 # Pyre type checker
 .pyre/
 
-# pytype static type analyzer
-.pytype/
+# pyright static type analyzer
+.pyright/
 
 # Cython debug symbols
 cython_debug/
