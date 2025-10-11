@@ -12,6 +12,7 @@ def test_get_activity_data(
     mock_get: MagicMock,
 ) -> None:
     """Tests that get_activity_data returns a list of DailyActivity objects."""
+    mock_get_access_token.return_value = "MOCK_TOKEN"
     mock_response = MagicMock()
     mock_response.json.return_value = {
         "data": [
