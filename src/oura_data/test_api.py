@@ -6,7 +6,11 @@ from oura_data.api import get_activity_data
 
 
 @patch("requests.get")
-def test_get_activity_data(mock_get: MagicMock) -> None:
+@patch("oura_data.api._get_access_token")
+def test_get_activity_data(
+    mock_get_access_token: MagicMock,
+    mock_get: MagicMock,
+) -> None:
     """Tests that get_activity_data returns a list of DailyActivity objects."""
     mock_response = MagicMock()
     mock_response.json.return_value = {
