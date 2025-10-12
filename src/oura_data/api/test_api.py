@@ -2,11 +2,11 @@
 
 from unittest.mock import MagicMock, patch
 
-from oura_data.api import get_activity_data
+from oura_data.api.requests import get_activity_data
 
 
 @patch("requests.get")
-@patch("oura_data.api._get_access_token")
+@patch("oura_data.api.requests._get_access_token")
 def test_get_activity_data(
     mock_get_access_token: MagicMock,
     mock_get: MagicMock,

@@ -6,9 +6,9 @@ import sys
 import requests
 from loguru import logger
 
-from oura_data.classes import DailyActivity
+from oura_data.api.classes import DailyActivity
 
-BASE_URL = "https://api.ouraring.com/v2"
+BASE_URL = "https://api.ouraring.com/v2/usercollection"
 
 
 def _get_access_token() -> str:
@@ -34,4 +34,4 @@ def get_activity_data(start_date: str, end_date: str) -> list[DailyActivity]:
     response.raise_for_status()
 
     response_json = response.json()
-    return [DailyActivity(**a) for a in response_json["data"]]
+    return [DailyActivity.model_validate(a) for a in response_json["data"]]

@@ -2,6 +2,7 @@
 
 import datetime
 
+import pandas as pd
 import pydantic as pyd
 
 
@@ -53,3 +54,8 @@ class DailyActivity(pyd.BaseModel):
     total_calories: int
     day: datetime.date
     timestamp: datetime.datetime
+
+    @classmethod
+    def build_dataframe(cls, activities: list["DailyActivity"]) -> pd.DataFrame:
+        """Builds a pandas DataFrame from a list of DailyActivity objects."""
+        return pd.DataFrame([vars(a) for a in activities])
