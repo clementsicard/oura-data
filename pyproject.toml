@@ -37,7 +37,7 @@ dev = [
     "pytest-mock",
     "mkdocs-material",
     "mkdocs-gen-files",
-    "nbstripout>=0.8.1",
+    "nbstripout>=0.9.1",
 ]
 
 [tool.hatch.build.targets.wheel]
