@@ -10,7 +10,7 @@ dependencies = [
     "duckdb>=1.4.1",
     "jupysql>=0.11.1",
     "toml>=0.10.2",
-    "streamlit>=1.50.0",
+    "streamlit>=1.56.0",
 ]
 description = "Python lib to collect and analyse Oura data."
 dynamic = ["version"]
